@@ -1,0 +1,22 @@
+{
+ "durF": 147,
+ "impactFrame": 12,
+ "transparent": false,
+ "batimentoFrame": 25,
+ "batimentoPeriodoF": 22,
+ "humanoFrame": 47,
+ "barramentoFrame": 105,
+ "barramentoDurF": 8,
+ "snapFrame": 144,
+ "staggerAnelF": 2,
+ "entradaF": 6,
+ "entradaOp": 0.78,
+ "opApagada": 0.3,
+ "infla": 0.06,
+ "snapEncolhe": 0.04,
+ "shakePx": 6,
+ "sw": 3.4,
+ "corCorpo": "#FFC24B",
+ "corPulso": "#4DD0E1",
+ "corHumano": "#FFC24B"
+}

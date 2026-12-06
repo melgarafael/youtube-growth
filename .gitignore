@@ -5,3 +5,15 @@ __pycache__/
 client_secret*.json
 token*.json
 .youtube-growth/
+
+# Remotion / edição de vídeo (youtube-remotion-scenes): dependências e saídas nunca versionadas
+node_modules/
+out/
+renders/
+*.mov
+*.mp4
+*.chunks/
+skills/youtube-remotion-scenes/project/public/*
+!skills/youtube-remotion-scenes/project/public/provas/
+skills/youtube-remotion-scenes/project/public/provas/*
+!skills/youtube-remotion-scenes/project/public/provas/exemplo.png

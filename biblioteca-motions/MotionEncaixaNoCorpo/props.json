@@ -1,0 +1,44 @@
+{
+ "durF": 83,
+ "pecaFrames": [
+  12
+ ],
+ "pecaRotulos": [
+  ""
+ ],
+ "pecaGlifos": [
+  "engrenagem"
+ ],
+ "corpoGlifo": "chassi",
+ "corpoFrame": 0,
+ "corpoAbreFrame": -1,
+ "encaixes": 4,
+ "arranjo": "linha",
+ "corpoAcendePor": "peca",
+ "origem": "trilho",
+ "origemGlifo": "gradedias",
+ "origemFrame": 0,
+ "trilhoFrame": 0,
+ "espelhado": true,
+ "tetoGlifo": "",
+ "tetoFrame": -1,
+ "trocaSlot": -1,
+ "forjaFrame": 29,
+ "arestasLigamFrame": 46,
+ "fantasmaFrame": -1,
+ "fantasmaDesceFrame": -1,
+ "pastoFrames": [],
+ "abreFrame": -1,
+ "recolheFrame": -1,
+ "saiPor": "",
+ "impactFrame": 12,
+ "transparent": true,
+ "anchor": "center",
+ "padTop": 230,
+ "padLeft": -50,
+ "scrim": 0.55,
+ "escala": 0.42,
+ "corPrimaria": "#FFC24B",
+ "corSinal": "#4DD0E1",
+ "corAlerta": "#E4574C"
+}

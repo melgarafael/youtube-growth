@@ -1,0 +1,20 @@
+{
+ "durF": 41,
+ "fase": "fofoca",
+ "impactFrame": 12,
+ "picoFrame": 25,
+ "picoShake": 2,
+ "picoPulse": 0,
+ "flashOp": 0.45,
+ "transparent": true,
+ "fadeOutF": 0,
+ "scrimOp": 0.78,
+ "zonaX": 180,
+ "zonaY": 30,
+ "zonaW": 280,
+ "zonaH": 350,
+ "nBolhas": 7,
+ "nLingotes": 5,
+ "ricoCount": 0,
+ "ricoSpread": 60
+}

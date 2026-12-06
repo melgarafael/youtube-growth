@@ -1,30 +1,33 @@
 #!/usr/bin/env python3
-"""Transcreve um MP4 local com timestamps (SRT), rápido e privado (Apple Silicon).
-Extrai o áudio e roda o mlx-whisper no Neural Engine — não sobe o vídeo pra lugar nenhum.
+"""Transcreve um vídeo/áudio local com timestamps (SRT + words.json + txt), sem subir nada.
 
-Uso:  transcribe.py <video.mp4> [saida.srt]
-Requer: ffmpeg + mlx-whisper (uv pip install --python <venv> mlx-whisper).
-Depois: leia o SRT e ache o SEGUNDO EXATO de cada fala-chave (grep pela palavra) —
-é o `at` de cada cena no EDL. A cena reforça a fala NO MOMENTO em que ela é dita.
+Extrai o áudio com ffmpeg e usa o transcribe_fast.py (backend automático: mlx_whisper no Mac
+Apple Silicon, faster-whisper em CPU na VPS Linux) + merge_chunks.py.
+
+Uso:  transcribe.py <video.mp4> [saida_sem_extensao] [--lang pt]
+Depois: ache o SEGUNDO EXATO de cada fala-chave com achar_ancora.py no .words.json —
+é o `anchor` de cada cena no EDL. A cena reforça a fala NO MOMENTO em que ela é dita.
 """
-import subprocess, sys, os, shutil
+import os, shutil, subprocess, sys, tempfile
 
-# ffmpeg pelo PATH (ou env), com fallback ao caminho homebrew do macOS
-FFMPEG = os.environ.get("FFMPEG") or shutil.which("ffmpeg") or "/opt/homebrew/bin/ffmpeg"
+AQUI = os.path.dirname(os.path.abspath(__file__))
+
 
 def main():
-    video = sys.argv[1]
-    out = sys.argv[2] if len(sys.argv) > 2 else os.path.splitext(video)[0] + ".srt"
-    wav = "/tmp/_transcribe_audio.wav"
-    subprocess.run([FFMPEG,"-y","-i",video,"-ar","16000","-ac","1",
-                    "-c:a","pcm_s16le",wav], check=True, capture_output=True)
-    # large-v3-turbo: ótimo custo/qualidade em pt; ~1 min p/ 23 min de áudio no M-series.
-    subprocess.run([sys.executable.replace("python","mlx_whisper"), wav,
-                    "--model","mlx-community/whisper-large-v3-turbo","--language","pt",
-                    "--output-dir", os.path.dirname(out) or ".",
-                    "--output-name", os.path.splitext(os.path.basename(out))[0],
-                    "--output-format","srt"], check=True)
-    print(f"SRT: {out}")
+    args = sys.argv[1:]
+    lang = ["--lang", args.pop(args.index("--lang") + 1)] if "--lang" in args else []
+    if "--lang" in args: args.remove("--lang")
+    video = args[0]
+    base = args[1] if len(args) > 1 else os.path.splitext(video)[0]
+    ffmpeg = os.environ.get("FFMPEG") or shutil.which("ffmpeg") or "ffmpeg"
+    with tempfile.TemporaryDirectory() as tmp:
+        wav = os.path.join(tmp, "audio.wav")
+        subprocess.run([ffmpeg, "-y", "-v", "error", "-i", video, "-ar", "16000", "-ac", "1",
+                        "-c:a", "pcm_s16le", wav], check=True)
+        chunks = base + ".chunks"  # fica ao lado da saída: rodar de novo retoma de onde parou
+        subprocess.run([sys.executable, os.path.join(AQUI, "transcribe_fast.py"), wav, chunks, *lang], check=True)
+    subprocess.run([sys.executable, os.path.join(AQUI, "merge_chunks.py"), chunks, base], check=True)
+
 
 if __name__ == "__main__":
     main()

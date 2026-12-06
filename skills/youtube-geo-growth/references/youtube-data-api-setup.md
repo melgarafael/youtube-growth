@@ -19,7 +19,7 @@ O passo de autorização só o dono do canal pode fazer. Guiar o usuário:
 
 1. **console.cloud.google.com**, logado na conta Google **dona do canal** (se houver
    múltiplas contas, confirmar a certa — canais de marca pertencem a uma conta).
-2. Criar um projeto (nome livre, ex.: `youtube-seo`).
+2. Criar um projeto (nome livre, ex.: `youtube-growth`).
 3. Buscar **"YouTube Data API v3"** → **Ativar**.
 4. **APIs e serviços → Tela de permissão OAuth**: tipo **External** → preencher nome
    e e-mail → em **Usuários de teste (Test users)** adicionar o próprio e-mail do
@@ -27,7 +27,7 @@ O passo de autorização só o dono do canal pode fazer. Guiar o usuário:
 5. **Credenciais → Criar credenciais → ID do cliente OAuth → App para computador
    (Desktop app)** → baixar o JSON.
 6. Pedir ao usuário o **caminho** do JSON (não colar o conteúdo no chat — fica no
-   histórico). Copiá-lo para `~/.youtube-seo/client_secret.json` com `chmod 600`.
+   histórico). Copiá-lo para `$YTG_CONFIG_DIR/client_secret.json` com `chmod 600` (a skill `connect` faz isso).
 
 ### Validar o client_secret
 Deve ser tipo `"installed"` (Desktop app), com `client_secret` e
@@ -36,8 +36,8 @@ Deve ser tipo `"installed"` (Desktop app), com `client_secret` e
 ## Autorização (gera o token)
 
 ```bash
-bash scripts/setup_env.sh                 # cria venv + libs (uma vez)
-~/.youtube-seo/.venv/bin/python scripts/yt_auth.py
+bash <plugin>/scripts/setup_env.sh                          # cria venv + libs (uma vez)
+"$YTG_CONFIG_DIR/.venv/bin/python" <plugin>/scripts/yt_auth.py
 ```
 
 `yt_auth.py` abre o navegador do usuário na tela de consentimento. Orientar:
@@ -46,11 +46,13 @@ bash scripts/setup_env.sh                 # cria venv + libs (uma vez)
   usuário): **Avançado → Acessar <app> (não seguro)**.
 - Marcar a permissão do YouTube → **Continuar** → "fluxo concluído".
 
-O token é salvo em `~/.youtube-seo/token.json` (chmod 600).
+O token é salvo em `$YTG_CONFIG_DIR/token.json` (chmod 600).
 
 ### Escopo
 `https://www.googleapis.com/auth/youtube.force-ssl` — cobre `videos.update`
-(título/descrição/tags) e `captions` (listar/baixar/subir legendas).
+(título/descrição/tags) e `captions` (listar/baixar/subir legendas). Para Analytics
+(CTR, retenção, receita) o token também precisa de `yt-analytics.readonly` e
+`yt-analytics-monetary.readonly` — o `yt_auth.py` do plugin já pede os três.
 
 ### Gotcha do token de 7 dias
 Com a tela OAuth em modo **"Testing"**, o refresh token **expira em ~7 dias**. Ao
@@ -59,9 +61,9 @@ publicar o app (OAuth consent → **Publishing status → In production**); como
 escopo sensível, o Google mostra "app não verificado", mas o dono pode prosseguir
 (é o app dele). Não requer verificação para uso próprio.
 
-## Comandos (scripts/yt.py)
+## Comandos (`<plugin>/scripts/yt.py`)
 
-Sempre via o interpretador do venv: `~/.youtube-seo/.venv/bin/python scripts/yt.py <cmd>`
+Sempre via o wrapper `bin/yt <cmd>` (gerado pela skill `connect`).
 
 | Comando | O que faz |
 |---|---|
@@ -70,10 +72,13 @@ Sempre via o interpretador do venv: `~/.youtube-seo/.venv/bin/python scripts/yt.
 | `recent [n]` | Lista uploads recentes **incluindo privados/agendados** (id, privacyStatus, publishAt) — usar para achar um vídeo agendado |
 | `update-desc <videoId> <arquivo.txt>` | Atualiza **só a descrição**, preservando título/categoria/tags/idioma |
 | `set-snippet <videoId> <arquivo.json>` | Atualiza título+descrição+tags+categoria+idioma de uma vez (para vídeos novos/agendados) |
-| `set-caption <videoId> <arquivo.srt>` | Sobe uma legenda corrigida |
+| `set-caption <videoId> <arquivo.srt>` | Sobe uma legenda corrigida (idioma `pt`; reenviar cria faixa nova) |
+| `set-status <videoId> <privacy> [publishAt]` | Publica/despublica ou agenda (ISO 8601 UTC) um vídeo já enviado — **nunca em agendado do dono sem pedido** |
+| `upload <arquivo> <meta.json>` | Envia um vídeo (privado por padrão; agenda se `publishAt` vier) |
+| `analytics <videoId> [dias]` / `channel [dias]` | CTR, retenção, inscritos, receita (escopos de Analytics) |
 
 ### Regras de segurança ao gravar
-- **Backup antes**: salvar `get <id>` de cada vídeo em `~/.youtube-seo/backup/<id>.json`
+- **Backup antes**: salvar `get <id>` de cada vídeo em `$YTG_CONFIG_DIR/backup/<id>.json`
   ANTES de qualquer `update`. `videos.update` sobrescreve — o backup é o undo.
 - **`videos.update` exige o snippet com `title` e `categoryId`** senão apaga esses
   campos. `yt.py` já lê o estado atual e preserva o que não muda.
@@ -81,10 +86,10 @@ Sempre via o interpretador do venv: `~/.youtube-seo/.venv/bin/python scripts/yt.
   Cuidado: a leitura pode pegar cache por alguns segundos — se algo vier "vazio",
   reler antes de concluir que falhou.
 
-## Transcrição (scripts/transcript.py)
+## Transcrição (`<plugin>/scripts/transcript.py`)
 
 ```bash
-~/.youtube-seo/.venv/bin/python scripts/transcript.py <videoId> [janela_seg]
+"$YTG_CONFIG_DIR/.venv/bin/python" <plugin>/scripts/transcript.py <videoId> [janela_seg]
 ```
 - Vídeo **público**: usa `yt-dlp` (sem auth).
 - Vídeo **privado/agendado**: cai automaticamente para a API `captions().download`

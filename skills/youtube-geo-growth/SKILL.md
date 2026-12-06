@@ -64,6 +64,28 @@ de segurança da API.
 - **Chapters só com timestamps reais** da transcrição — nunca estimar.
 - Para lote grande (dezenas de vídeos), processar por prioridade (mais views primeiro)
   e vigiar a quota da API (`references/youtube-data-api-setup.md`).
+- **O título e a data do vídeo agendado são do dono.** Num vídeo já agendado, só grave
+  título se o dono pediu explicitamente; nunca mude privacidade nem `publishAt` (`set-status`)
+  de um vídeo agendado sem pedido — tirar do ar um agendado, mesmo por minutos, queima o
+  arranque do lançamento.
+
+## Lições operacionais da API (aprendidas em uso real)
+- **Legenda reenviada duplica a faixa.** `set-caption` faz `captions.insert`; reenviar com o
+  mesmo idioma cria outra faixa (ou a API recusa com `409 captionExists`). Antes de reenviar,
+  apague a faixa antiga no Studio.
+- **Ordem das tags não é verificável:** `videos.list` devolve as tags em ordem alfabética. Não
+  reporte "1ª tag = X" relendo da API.
+- **Orçamento de tags (500) conta aspas e vírgulas:** `soma(len(tag) + 2 se tem espaço) + (n-1)`.
+  Estourar devolve `invalidTags` sem falar de tamanho. **Descrição: teto de 5.000 chars.**
+- **RPM ≠ `playbackBasedCpm`.** RPM real = receita estimada ÷ views totais × 1000. O
+  `playbackBasedCpm` é por mil reproduções MONETIZADAS (base menor → número ~3× maior); rotular
+  aquilo de RPM engana a decisão. A receita vem na moeda da conta AdSense (muitas vezes USD).
+- **Upload por API nasce sem anúncios** — a API não lê nem liga monetização; conferir no Studio.
+- **Analytics por dia:** peça `sort="day"` e ache o d0 pela data, nunca por `rows[0]`.
+- **Transcrição de vídeo em outro idioma:** o `transcript.py` busca `pt-orig`/`pt`; para outro
+  idioma, ajuste o `--sub-langs` do yt-dlp (a fala original vem como `<lang>-orig`).
+- Para lançar um vídeo **agendado** de ponta a ponta (transcrição do master, links, adversarial,
+  gate, gravação), use a skill `youtube-launch-ready`.
 
 ## Contexto do dono do canal
 As decisões de copy (título, ângulo, CTA) devem refletir quem o usuário é e com quem

@@ -1,0 +1,22 @@
+{
+ "durF": 360,
+ "impactFrame": 12,
+ "fadeInF": 7,
+ "fadeOutF": 8,
+ "fClinica": 89,
+ "fImovel": 128,
+ "fEcom": 185,
+ "fLeque": 262,
+ "fAgentes": 289,
+ "fDisparo": 325,
+ "fChegada": 334,
+ "zx": 1480,
+ "zy": 60,
+ "zw": 420,
+ "zh": 560,
+ "scrimOp": 0.9,
+ "scrimFeather": 64,
+ "corOuro": "#FFC24B",
+ "corCiano": "#4DD0E1",
+ "nGlifos": 9
+}

@@ -5,7 +5,8 @@ description: Cria o MATERIAL NOTION (guia passo a passo) que acompanha cada víd
 
 # Material Notion — o guia que acompanha cada vídeo
 
-Todo vídeo do canal pode liberar um **material Notion** (peça do funil de vídeo). Ele não é
+Todo vídeo do canal pode liberar um **material Notion** (peça do funil de vídeo — ver
+`<plugin>/docs/doutrina/metodo-canal.md`). Ele não é
 "documentação" — é **peça do funil**: transforma o espectador em alguém que EXECUTA o
 resultado, e amarra a monetização do canal (a oferta principal, ex.: um afiliado ou produto)
 no caminho. Use `references/exemplo-canal.md` como modelo de qualidade e tom.
@@ -44,7 +45,7 @@ placeholders genéricos que você substitui pelos dados reais do canal.
 ## Fluxo
 
 1. **Leia o contexto** do vídeo: o pacote de produção (artifact), o projeto/repo, e qual a
-   oferta amarrada (do onboarding/vault do canal). Confirme o **resultado** que o guia
+   oferta amarrada (`youtube-video-oferta-map`, ou `metas.md` no vault). Confirme o **resultado** que o guia
    entrega (o mesmo do vídeo).
 2. **Preencha o template** (`references/template-notion.md`) seção por seção, seguindo os 8
    princípios. Tom: **sem enrolação**, 2ª pessoa ("você"), na voz do canal. Nada de jargão
@@ -52,7 +53,8 @@ placeholders genéricos que você substitui pelos dados reais do canal.
 3. **Amarre a monetização** onde é natural (o passo em que o projeto precisa da oferta) e
    no fecho "Por que [a oferta]" — links oficiais de afiliado/produto.
 4. **Entregue em Markdown** (Notion importa markdown: headings, tabelas, code blocks,
-   callouts com `>`). O criador cola/importa no Notion.
+   callouts com `>`). O criador cola/importa no Notion. Salve em
+   `drafts/notion-<projeto-ou-video>.md`.
 5. **Registre o link** onde o canal controla o cronograma/publicação, depois que o criador
    publicar e mandar a URL.
 

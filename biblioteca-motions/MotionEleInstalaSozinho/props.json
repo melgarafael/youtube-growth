@@ -1,0 +1,22 @@
+{
+ "durF": 168,
+ "impactFrame": 12,
+ "picoFrame": 80,
+ "respiraFrame": 43,
+ "statusFrame": 46,
+ "staggerF": 7,
+ "antenaF": 71,
+ "fadeInF": 8,
+ "fadeOutF": 10,
+ "cx": 1600,
+ "yLaje": 470,
+ "lajeW": 300,
+ "scrimOp": 0.9,
+ "scrimPadX": 26,
+ "scrimPadY": 14,
+ "scrimFeather": 24,
+ "corCorpo": "#FFC24B",
+ "corPulso": "#4DD0E1",
+ "corStatus": "#3BD07A",
+ "transparent": true
+}

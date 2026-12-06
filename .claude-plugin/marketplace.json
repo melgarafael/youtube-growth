@@ -3,14 +3,13 @@
   "name": "youtube-growth",
   "description": "Uma agência de crescimento de YouTube guiada por IA que roda no seu terminal e conhece o SEU canal — onboarding, conexão via API, benchmark, SEO/GEO e edição. Para qualquer criador, qualquer nicho.",
   "owner": {
-    "name": "Rafael Melgaço",
-    "email": "rafael@maudibrasil.com.br"
+    "name": "Rafael Melgaço"
   },
   "plugins": [
     {
       "name": "youtube-growth",
       "description": "Transforma qualquer sessão do Claude Code no diretório do seu canal numa agência de crescimento de YouTube: onboarding + conexão via API (guiada), benchmark de concorrentes, SEO/GEO dos vídeos, pipeline de conteúdo, thumbnails, aprendizado com vídeos, mapa vídeo→oferta, receita, GEO do site, motion (Remotion) e um conductor que rege o vídeo de ponta a ponta (tema → roteiro → editar → agendar → publicar). Lê seus dados reais e monta um segundo cérebro editável.",
-      "version": "0.3.0",
+      "version": "1.0.0",
       "author": {
         "name": "Rafael Melgaço"
       },

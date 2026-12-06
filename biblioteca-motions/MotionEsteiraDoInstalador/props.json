@@ -1,0 +1,21 @@
+{
+ "durF": 132,
+ "transparent": true,
+ "estado": "perguntas",
+ "impactFrame": 106,
+ "zx": 1360,
+ "zy": 240,
+ "zw": 440,
+ "zh": 380,
+ "scrimOp": 0.9,
+ "scrimFadeL": 14,
+ "scrimFadeR": 14,
+ "scrimFadeT": 14,
+ "scrimFadeB": 14,
+ "fadeOutF": 8,
+ "corBase": "#FFC24B",
+ "corPulso": "#4DD0E1",
+ "corViva": "#3BD07A",
+ "corMorta": "#5A6470",
+ "corChip": "#0B0D12"
+}

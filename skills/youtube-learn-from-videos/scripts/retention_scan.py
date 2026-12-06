@@ -20,7 +20,7 @@ não inferimos "estrutura narrativa" por heurística — seria frágil e genéri
 de padrão é delegada ao modelo; o script só entrega os números crus.
 
 Config: resolve o dir de credencial/venv por $YTG_CONFIG_DIR (setado pela skill
-`connect`/`bin/yt`), caindo no legado ~/.youtube-seo se a var não estiver setada.
+`connect`/`bin/yt`); sem ela, a transcrição para com mensagem clara.
 
 Uso (via o venv do canal):
   retention_scan.py <videoId>          # público (yt-dlp) ou dono (API)
@@ -33,8 +33,8 @@ import os, re, sys, json, subprocess
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 # Resolve o dir de config/credencial igual ao yt.py do plugin: prioriza
-# $YTG_CONFIG_DIR (por-canal, setado pela skill connect) e cai no legado.
-BASE = os.environ.get("YTG_CONFIG_DIR") or os.path.expanduser("~/.youtube-seo")
+# $YTG_CONFIG_DIR (por-canal, setado pela skill connect).
+BASE = os.environ.get("YTG_CONFIG_DIR", "")
 # reusa o transcript.py compartilhado do plugin (fonte única de transcrição),
 # resolvido relativo a este arquivo — script em skills/<nome>/scripts/, sobe 3 níveis
 # até a raiz do plugin, depois scripts/.
@@ -70,6 +70,8 @@ STAKES_MARKERS = [
 
 def load_windows(vid, force_owner, window=20):
     """Roda o transcript.py (janela fina) e lê [MM:SS] texto de /tmp/tr_<id>.txt."""
+    if not BASE:
+        sys.exit("YTG_CONFIG_DIR não está setada: rode a skill `connect` (ou exporte o config dir do canal).")
     cmd = [PYTHON, TRANSCRIPT, vid, str(window)]
     if force_owner:
         cmd.append("--owner")

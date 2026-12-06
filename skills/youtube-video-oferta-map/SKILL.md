@@ -46,11 +46,30 @@ faz o roteamento (tema -> UMA oferta) e escreve o CTA na voz do canal. A receita
 5. **Aplicar a regra de UTM** (critica, ver abaixo). Errar aqui quebra tracking ou o
    afiliado.
 
-6. **Entregar para a skill que grava/publica.** Esta skill DECIDE a oferta e ESCREVE o
-   CTA; quem grava a descriçao com backup e verificaçao e a skill de publicaçao do canal.
-   O CTA entra na descriçao **depois** do bloco-resposta (nunca abrir a descriçao com link)
-   e **aumenta**, nao substitui, os links/CTAs que ja convertem (preservar a voz e os
-   destinos ja definidos do canal).
+6. **Entregar para a `youtube-geo-growth` gravar** (ou para a `youtube-launch-ready`, se o
+   video ja estiver agendado). Esta skill DECIDE a oferta e ESCREVE o CTA; quem grava a
+   descriçao com backup e verificaçao e a skill de publicaçao. O CTA entra na descriçao
+   **depois** do bloco-resposta (nunca abrir a descriçao com link) e **aumenta**, nao
+   substitui, os links/CTAs que ja convertem (preservar a voz e os destinos ja definidos do
+   canal).
+
+## O weave no video (alem da descriçao) — como a oferta e FALADA
+
+A descriçao converte quem ja decidiu; a **fala** planta o desejo. Padrao destilado de
+virais de criadores de negocio (ex.: Mark Tilbury):
+- **Oferta apresentada como VALOR, nao como anuncio.** Mostra a coisa resolvendo um problema
+  real primeiro ("isso corta seu tempo de admin pela metade"), e so depois revela ("por isso
+  fechei com eles pra patrocinar esse trecho"). Transparente, mas integrado ao conteudo.
+- **Tease com escassez honesta** para oferta propria: "poucos vao poder testar de graça —
+  link da lista de espera na descriçao". Cria antecipaçao sem prometer o que nao entrega.
+- **CTA-ponte no fim (padrao fixo):** redireciona para OUTRO video (ganha tempo de sessao) +
+  inscriçao **com um porque concreto** ligado ao resultado que o canal entrega ("se inscreve
+  se voce quer [resultado do publico do canal]") — nunca "se inscreve" seco.
+- **Um video -> uma oferta** vale tambem na fala: nao empilhar 2 patrocinadores (dilui).
+
+O texto do CTA da descriçao sai daqui; a fala segue o esqueleto de roteiro
+(`<plugin>/docs/doutrina/metodo-canal.md` §5) e a regra da publi que devolve o espectador ao
+metodo (§5.5).
 
 ## Regra de UTM (critica — nao errar)
 Padrao: `utm_source=youtube&utm_medium=<video_id>&utm_id=organico`

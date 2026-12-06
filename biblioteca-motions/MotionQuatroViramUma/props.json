@@ -1,0 +1,40 @@
+{
+ "durF": 269,
+ "transparent": true,
+ "zx": 1378,
+ "zy": 288,
+ "zw": 404,
+ "zh": 300,
+ "scrimOp": 0.9,
+ "scrimFadeL": 14,
+ "scrimFadeR": 14,
+ "scrimFadeT": 14,
+ "scrimFadeB": 14,
+ "fadeOutF": 10,
+ "impactFrame": 12,
+ "fPrateleira": 0,
+ "fPulsoPrateleira": 42,
+ "fichaFrames": [
+  71,
+  95,
+  109,
+  130
+ ],
+ "fArma": 152,
+ "fEncontro": 178,
+ "succaoF": 14,
+ "tamFicha": 84,
+ "tamUnica": 124,
+ "fPulsoDesce": 205,
+ "fantasmaFrames": [
+  221,
+  232,
+  238,
+  243
+ ],
+ "tamFantasma": 52,
+ "opFantasma": 0.42,
+ "corBase": "#FFC24B",
+ "corPulso": "#4DD0E1",
+ "corMorta": "#5A6470"
+}

@@ -1,0 +1,74 @@
+{
+ "durF": 96,
+ "transparent": true,
+ "pose": "COLUNA",
+ "impactFrame": 67,
+ "bBug": 12,
+ "bArquitetura": 41,
+ "bLasca": 7,
+ "revelaF": 8,
+ "fadeInF": 0,
+ "fadeOutF": 6,
+ "periodoBatida": 22,
+ "periodoFluxo": 6,
+ "subidaF": 8,
+ "staggerChuva": 2,
+ "chuvaQuedaF": 11,
+ "chuvaTam": 30,
+ "aneis": 4,
+ "grossura0": 1,
+ "grossura1": 1.102,
+ "grossura2": 1.288,
+ "grossuraF": 5,
+ "brilho0": 0.35,
+ "alvoT": [
+  0.66,
+  0.44,
+  0.24
+ ],
+ "alvoLado": [
+  -1,
+  0,
+  1
+ ],
+ "quedaF": [
+  10,
+  13,
+  12
+ ],
+ "absorveF": [
+  11,
+  12,
+  13
+ ],
+ "materiaTam": [
+  62,
+  104,
+  52
+ ],
+ "corMateria": [
+  "#E4574C",
+  "#4DD0E1",
+  "#3BD07A"
+ ],
+ "linhaF": 12,
+ "linhaSw": 4,
+ "leitoOp": 0.95,
+ "leitoAuraOp": 0.5,
+ "leitoMargem": 7,
+ "leitoAura": 16,
+ "leitoBlur": 9,
+ "corLeito": "#0B0D12",
+ "zonaX": 1040,
+ "zonaY": 300,
+ "zonaW": 430,
+ "zonaH": 700,
+ "zonaFeather": 46,
+ "zonaFeatherBase": 24,
+ "shake": 3,
+ "pulse": 0.13,
+ "flashR": 88,
+ "ricochete": 10,
+ "corCorpo": "#FFC24B",
+ "corPulso": "#4DD0E1"
+}

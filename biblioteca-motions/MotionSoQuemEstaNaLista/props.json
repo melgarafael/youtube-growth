@@ -1,0 +1,42 @@
+{
+ "durF": 90,
+ "pose": "full",
+ "transparent": false,
+ "impactFrame": 68,
+ "fadeOutF": 0,
+ "zx": 140,
+ "zy": 30,
+ "zw": 300,
+ "zh": 340,
+ "scrimOp": 0.45,
+ "scrimFeather": 62,
+ "cercaR": 300,
+ "cercaRot": 0,
+ "giroDeg": 3,
+ "cercaF": 0,
+ "swBase": 3,
+ "noR": 74,
+ "nMensagens": 6,
+ "msgAngulos": [
+  205,
+  255,
+  305,
+  345,
+  35,
+  95
+ ],
+ "entradaF": 12,
+ "primeiroImpactoF": 30,
+ "passoImpactoF": 10,
+ "setimoAng": 160,
+ "setimoF": 109,
+ "nSilhuetas": 5,
+ "silhuetaFrames": [
+  12,
+  23,
+  34,
+  45,
+  59
+ ],
+ "luzAmbiente": 0.62
+}

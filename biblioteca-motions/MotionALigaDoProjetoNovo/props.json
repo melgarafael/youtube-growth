@@ -1,0 +1,15 @@
+{
+ "durF": 78,
+ "impactFrame": 57,
+ "succaoF": 12,
+ "succaoDurF": 12,
+ "acendeF": 48,
+ "nBaias": 6,
+ "telaPxAntes": 2.6,
+ "telaPxDepois": 3.6,
+ "opIni": 0.75,
+ "fadeInF": 6,
+ "compacta": 0.06,
+ "brilhoFundo": 0.13,
+ "transparent": false
+}

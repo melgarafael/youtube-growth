@@ -1,0 +1,28 @@
+{
+ "durF": 51,
+ "impactFrame": 12,
+ "pontoFrame": 35,
+ "fadeInF": 6,
+ "fadeOutF": 7,
+ "entraF": 8,
+ "zona": [
+  1380,
+  20,
+  1900,
+  206
+ ],
+ "xEntra": 1888,
+ "xDobra": 1560,
+ "xFantasma": 1396,
+ "yRota": 78,
+ "yEixo": 150,
+ "rPonto": 7,
+ "casing": 5,
+ "scrimOp": 0.55,
+ "sw": 3,
+ "corRota": "#FFC24B",
+ "corPonto": "#4DD0E1",
+ "shake": 2,
+ "flashOp": 0.1,
+ "transparent": true
+}

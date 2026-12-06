@@ -1,0 +1,21 @@
+{
+ "durF": 83,
+ "impactFrame": 12,
+ "moldaF": 25,
+ "passoCfgF": 7,
+ "baseF": 36,
+ "baseStaggerF": 3,
+ "suasF": 53,
+ "configF": 57,
+ "chaveStaggerF": 2,
+ "chaveVooF": 8,
+ "nBaias": 6,
+ "desvioBus": 26,
+ "avatarTam": 150,
+ "chaveL": 112,
+ "opSilhueta": 0.55,
+ "telaPx": 3.2,
+ "brilhoFundo": 0.15,
+ "shakePx": 6,
+ "transparent": false
+}

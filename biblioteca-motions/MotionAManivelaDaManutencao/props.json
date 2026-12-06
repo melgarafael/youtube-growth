@@ -1,0 +1,64 @@
+{
+ "durF": 168,
+ "impactFrame": 12,
+ "transparent": true,
+ "picoFrame": 139,
+ "zona": [
+  1560,
+  0,
+  1920,
+  420
+ ],
+ "eixo": [
+  1712,
+  118
+ ],
+ "raioCorpo": 58,
+ "raioDentes": 74,
+ "dentes": 12,
+ "raioManivela": 70,
+ "entradaMoeda": 112,
+ "raioMoeda": [
+  24,
+  31
+ ],
+ "frameMoeda1": 16,
+ "frameNasceMoeda2": 36,
+ "frameMoeda2": 45,
+ "frameDente1": 76,
+ "frameDente2": 99,
+ "denteIndice1": 2,
+ "denteIndice2": 8,
+ "rotulo1": "R$ 1.200",
+ "rotulo2": "R$ 2.000",
+ "rotuloPx": 34,
+ "pilula": [
+  1762,
+  242
+ ],
+ "roleteA": [
+  1672,
+  356
+ ],
+ "roleteB": [
+  1864,
+  356
+ ],
+ "raioRolete": 26,
+ "sistemaW": 88,
+ "sistemaH": 50,
+ "sistemaX0": 1700,
+ "passo": 42,
+ "scrim": [
+  1620,
+  34,
+  272,
+  360
+ ],
+ "scrimOp": 0.62,
+ "scrimFeather": 72,
+ "fadeInF": 6,
+ "fadeOutF": 8,
+ "corCorpo": "#FFC24B",
+ "corMoeda": "#4DD0E1"
+}

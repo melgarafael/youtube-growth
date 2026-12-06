@@ -1,0 +1,22 @@
+{
+ "durF": 108,
+ "impactFrame": 25,
+ "transparent": true,
+ "zonaX": 1380,
+ "zonaY": 20,
+ "linhaF": 2,
+ "garfoF": 9,
+ "maoF": 12,
+ "viagemF": 40,
+ "respiroF": 54,
+ "fadeOutF": 8,
+ "staggerF": 3,
+ "scrimOp": 0.8,
+ "sw": 7,
+ "corHumano": "#FFC24B",
+ "corIa": "#4DD0E1",
+ "corFumaca": "#F4F2EC",
+ "maoOpSolta": 0.45,
+ "shakePx": 4,
+ "respiroHz": 0.6
+}

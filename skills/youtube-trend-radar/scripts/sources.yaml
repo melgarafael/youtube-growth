@@ -1,0 +1,32 @@
+# Fontes LÍDER (origem) do trend-radar — o que dispara ANTES do YouTube.
+#
+# ESTE ARQUIVO É UM EXEMPLO (nicho de IA/tecnologia). Para o seu canal, copie para
+# `trend-radar/sources.yaml` dentro do vault e edite: o script usa o do vault se existir.
+# Escolha fontes onde o tema do SEU nicho nasce antes de virar vídeo: blog/changelog de quem
+# lança produto, releases no GitHub (.atom), fóruns, newsletters com RSS.
+#
+# weight: peso do drop (lançamento grande > release de ferramenta > changelog de infra).
+# Dica: os feeds `.atom` de RELEASE do GitHub são grátis, sem auth e estáveis — melhores que
+# blog de empresa que desliga o RSS sem aviso.
+
+# Liga/desliga os sinais que não são feed. Nicho sem relação com tecnologia: deixe os dois false.
+hf: true    # Hugging Face, modelos por trendingScore (+ delta vs. ontem)
+hn: true    # Hacker News front page, filtrada pelas palavras abaixo
+
+# Palavras que marcam uma história do HN como do seu nicho (regex por item, palavra inteira).
+niche_keywords: [ai, llm, gpt, 'agents?', agentic, 'models?', openai, anthropic, claude, gemini,
+  mistral, llama, qwen, deepseek, mcp, rag, 'automat\w*', copilot, 'fine.?tun\w*',
+  'open.?source', coding, prompt, inference, 'embeddings?', 'hugging.?face']
+
+feeds:
+  # --- Blogs/news de quem lança (o "drop") ---
+  - {id: openai_news,     name: OpenAI News,        url: "https://openai.com/news/rss.xml",         weight: 1.4}
+  - {id: google_deepmind, name: DeepMind Blog,      url: "https://deepmind.google/blog/rss.xml",    weight: 1.2}
+  - {id: mistral_news,    name: Mistral News,       url: "https://mistral.ai/rss.xml",              weight: 1.1}
+  - {id: huggingface_blog,name: Hugging Face Blog,  url: "https://huggingface.co/blog/feed.xml",    weight: 1.1}
+  # --- Releases de ferramentas via GitHub .atom (prefixe o name com "GH:" — o anti-flood usa isso) ---
+  - {id: gh_claude_code,  name: "GH: claude-code",  url: "https://github.com/anthropics/claude-code/releases.atom", weight: 1.4}
+  - {id: gh_codex,        name: "GH: codex",        url: "https://github.com/openai/codex/releases.atom",           weight: 1.2}
+  - {id: gh_ollama,       name: "GH: ollama",       url: "https://github.com/ollama/ollama/releases.atom",          weight: 1.0}
+  # --- Changelogs (contexto, peso baixo) ---
+  - {id: vercel_changelog,name: Vercel Changelog,   url: "https://vercel.com/atom",                 weight: 0.7}

@@ -1,0 +1,15 @@
+{
+ "durF": 54,
+ "impactFrame": 12,
+ "zona": [
+  120,
+  40,
+  480,
+  380
+ ],
+ "scrimOp": 0.8,
+ "transparent": true,
+ "fase": "nasce",
+ "fadeInF": 8,
+ "fadeOutF": 8
+}

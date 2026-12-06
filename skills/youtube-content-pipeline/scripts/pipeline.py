@@ -22,11 +22,11 @@ _EIXOS = [
     ("negócio", ["cobrar", "vender", "venda", "cliente", "agência", "agencia", "dinheiro",
                  "ganhar", "freelancer", "mrr", "recorr", "r$", "preç", "prec", "faturar",
                  "revend", "lucr", "monetiz"]),
-    ("ferramenta/caso", ["clínica", "clinica", "crm", "sdr", "whatsapp", "atendimento",
-                          "e-commerce", "ecommerce", "follow", "disparo", "agendamento",
-                          "lead", "barbearia", "salão", "salao"]),
+    ("ferramenta/caso", ["caso real", "estudo de caso", "na prática", "na pratica", "exemplo",
+                          "ferramenta", "app", "integra", "automati", "review", "comparei",
+                          "testei", " vs "]),
     ("construção", ["zero", "iniciante", "primeiro", "criar", "instalar", "self-host",
-                    "self host", "vps", "tutorial", "curso", "montar", "n8n", "rag", "dify"]),
+                    "self host", "tutorial", "curso", "montar", "passo a passo", "do zero"]),
 ]
 
 def eixo_de(texto):

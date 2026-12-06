@@ -1,0 +1,22 @@
+{
+ "durF": 135,
+ "impactFrame": 12,
+ "picoF": 61,
+ "fase": "quantos",
+ "n": 5,
+ "tam": "pequeno",
+ "rotulos": [],
+ "scrimF": 2,
+ "cloneF": 44,
+ "alvoF": 91,
+ "plintoF": 22,
+ "donoF": [],
+ "zonaX": 320,
+ "zonaY": 800,
+ "zonaW": 1160,
+ "zonaH": 180,
+ "scrimOp": 0.86,
+ "fadeInF": 6,
+ "fadeOutF": 8,
+ "transparent": true
+}

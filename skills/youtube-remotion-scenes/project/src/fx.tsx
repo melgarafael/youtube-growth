@@ -1,5 +1,5 @@
 // fx — primitivas de motion "estado-da-arte" compartilhadas pelas cenas Motion*.
-// Fonte da régua: memória feedback-motion-estado-da-arte + gold standard MotionCerebroAbsorve.
+// Régua: references/doutrina-cenas.md (pico de impacto único, ricochete, nada entra seco).
 // Extrair aqui garante que TODOS os motions tenham o MESMO pico de impacto e ricochete
 // (consistência = identidade). Cada cena importa isto e escreve só sua coreografia única.
 import React from "react";
@@ -28,11 +28,16 @@ export function useImpact(
   const on = frame >= impactFrame && frame < impactFrame + 7;
   const shakeX = on ? Math.sin(frame * 3.1) * amt : 0;
   const shakeY = on ? Math.cos(frame * 2.7) * amt : 0;
+  // `clamp` nos DOIS lados. Só o esquerdo estava travado: o spring com damping 8 tem overshoot
+  // e passa de 1, então o último segmento (0.16 -> 0) era extrapolado à direita e devolvia
+  // pulse NEGATIVO por ~3 frames — a cena ENCOLHIA 1 a 3,5% logo depois do impacto. Pulso é
+  // inchaço que volta ao normal, nunca contração; e o encolhimento derrubava o corpo do texto
+  // abaixo do piso de legibilidade de 28px em 4 comps.
   const pulse = interpolate(
     spring({ frame: frame - impactFrame, fps, config: { damping: 8, mass: 0.5, stiffness: 200 } }),
     [0, 0.45, 1],
     [0, o.pulse ?? 0.16, 0],
-    { extrapolateLeft: "clamp" },
+    clamp,
   );
   return { flash, shakeX, shakeY, pulse };
 }
@@ -126,6 +131,55 @@ export const Vignette: React.FC<{ color: string }> = ({ color }) => (
     style={{ background: `radial-gradient(50% 46% at 50% 44%, ${color}22, transparent 72%)` }}
   />
 );
+
+// SCRIM para cena de GEOMETRIA em overlay sobre screencast CLARO.
+//
+// Por que existe: as cenas do kit são desenhadas contra KIN.bg (#0B0D12). Sobre WhatsApp branco
+// ou Excalidraw branco, o dourado e o ciano perdem contraste e o desenho SOME — medido no master
+// de "Sistemas Vivos resolvem" em 5 cenas de uma vez (Guardrail, Relógio, Roteador, Motores,
+// Handoff). Lettering não sofre disso porque carrega halo preto pesado; geometria não carrega.
+//
+// É SCRIM, não CARD: gradiente radial, sem borda, sem raio, sem sombra. Card assume que o vídeo é
+// fundo e ele é objeto (por isso precisa de contorno para se separar) e denuncia "colado por
+// cima"; scrim assume que os dois são a mesma imagem e só modula a luz.
+// Lição: overlay é scrim, não card; e preenchimento escuro sobre câmera escura some (cena invisível).
+//
+// `cx`/`cy` = centro do foco em % (onde está o desenho) · `intensity` = opacidade no centro.
+// O núcleo SÓLIDO do <Scrim> vai só até 38% do raio (o gradiente começa a cair ali e só morre
+// em 78%). Passar `rx`/`ry` = a caixa do conteúdo — o que parece óbvio e é o que quase todo comp
+// faz — deixa a BORDA do conteúdo dentro da faixa de FADE: medido no master, 4,13:1 no primeiro
+// degrau do MotionPrimeiroPrincipio e 2,38:1 no último item do MotionQuartaPeca, contra o piso
+// de 4,5:1. `cobre()` devolve o raio (em % do eixo, que é o que o radial-gradient quer) que traz
+// a MEIA-caixa inteira para dentro do núcleo.
+// ⚠️ Use por EIXO. No eixo horizontal de uma cena colada na borda, engordar o raio joga a borda
+// de fade em cima do apresentador — a "laje preta" que a auditoria já rejeitou duas vezes.
+export const cobre = (meiaCaixa: number, eixo: number) => ((meiaCaixa / 0.38) / eixo) * 100;
+
+export const Scrim: React.FC<{
+  cx?: number; cy?: number; rx?: number; ry?: number; intensity?: number;
+}> = ({ cx = 50, cy = 26, rx = 58, ry = 42, intensity = 0.88 }) => (
+  <AbsoluteFill
+    style={{
+      background: `radial-gradient(${rx}% ${ry}% at ${cx}% ${cy}%, rgba(7,9,14,${intensity}) 38%, rgba(7,9,14,0) 78%)`,
+      pointerEvents: "none",
+    }}
+  />
+);
+
+// ── PISO DE LEITURA (RODADA 14.5) ────────────────────────────────────────────────────────────
+// 28px medidos NO QUADRO 1920, depois de toda escala aplicada. A régua é o MENOR RÓTULO, nunca
+// a fração do quadro que a cena ocupa: uma cena pode tomar 40% da largura e mesmo assim ter um
+// selo de 17px que ninguém lê no celular — que é onde o vídeo é assistido. Cinco cenas passaram
+// no render isolado e reprovaram na composição por essa confusão; foi o que custou a rodada.
+// Cena com MENOS texto e legível vence cena completa e ilegível: rótulo que não alcança o piso
+// ou sobe de corpo, ou sai.
+export const PISO = 28;
+
+// Maior corpo que mantém `chars` caracteres em UMA linha de `avail`px, com piso de leitura.
+// `k` = largura média do glifo em fração do corpo (~0,6 em Inter 800 caixa-alta, ~0,5 em 600).
+// Mesma função que MotionDesbanca e MotionGuardrail já usavam localmente — é a referência.
+export const fit = (chars: number, avail: number, min: number, max: number, k: number) =>
+  Math.round(Math.max(min, Math.min(max, avail / Math.max(1, chars * k))));
 
 // Paleta kinetic comum aos Motion* (escuro + dourado + ciano + verde-dinheiro + vermelho-YT).
 export const KIN = {

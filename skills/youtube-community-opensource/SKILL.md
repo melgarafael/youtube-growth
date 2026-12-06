@@ -89,6 +89,20 @@ https://<link-da-sua-comunidade>/?utm_source=youtube&utm_medium=<VIDEO_ID>&utm_i
 Assim a venda/entrada na comunidade vinda do trilho open-code fica atribuível. O degrau 3
 é o que liga comunidade a dinheiro: a comunidade é recorrência.
 
+### Degrau 4 · o encontro presencial (o teto da escada)
+
+A escada não acaba no membro pagante. Acaba em gente que **paga o custo de sair de casa**.
+O exemplo citado pelo dono do Canal Foco é de um nicho de ferramenta open source: *"são 180
+pessoas que vão se juntar sem nenhum palestrante"*, em São Paulo (fonte:
+`<plugin>/docs/doutrina/aprendizado-youtube-br.md` · Canal Foco [38:38]). **Sem palestrante**:
+o formato é troca entre pares, não plateia com palco.
+
+Costuma ser o degrau mais barato de subir quando o canal já é uma das poucas referências de
+um tema no seu idioma/região. Co-organizar um encontro de praticantes — troca, sem palestra,
+20–40 pessoas já basta — faz três coisas numa tacada: cria a comunidade que este motor
+persegue, gera prova social que nenhum vídeo compra, e o próprio encontro vira episódio.
+Regra: quem aparece presencialmente entra no Muro dos Co-Criadores por definição.
+
 ### Templates na voz do canal (copiar e ajustar à voz e ao ângulo definidos no onboarding/vault)
 
 **Descrição do vídeo (bloco Open Code — soma ao CTA existente, não substitui):**
@@ -122,6 +136,24 @@ Corpo:   Resultado pra quem usa: <o benefício concreto, em uma frase>.
 Anti-slop: título de issue com **ganho concreto**, escopo fechado e "por onde começar" —
 não um TODO vago. Uma issue nomeada e pequena é o que faz o iniciante virar contribuidor.
 
+## O que a comunidade recebe (e a cadência antes de anunciar)
+
+**A comunidade não é o YouTube em outro lugar.** O vídeo recebe o **resultado** — a coisa
+funcionando, entregando. A comunidade recebe o **bastidor que não performa em vídeo**: o
+diff do commit, a decisão de arquitetura que foi descartada e por quê, o erro que custou
+caro, a conta do mês da infraestrutura. Conteúdo **diferente**, nunca conteúdo repetido —
+quem paga e reencontra lá dentro o mesmo vídeo picotado cancela no mês seguinte (fonte:
+`<plugin>/docs/doutrina/aprendizado-youtube-br.md`).
+
+**Cadência mínima ANTES de anunciar.** A comunidade do João Curry só cresceu quando eles
+começaram a *"fazer para valer"* [83:47] (fonte: `<plugin>/docs/doutrina/aprendizado-youtube-br.md`).
+Então: crave a cadência mínima e sustente **antes** de o degrau 3 aparecer em qualquer
+vídeo — **1 post por dia útil**, nem que seja um print com uma frase ("subi isso hoje, deu
+ruim assim"). Comunidade vazia queima a segunda chance: a pessoa entra uma vez, vê o
+deserto e não volta. E o retorno da comunidade é, por natureza, mais lento que o do
+YouTube — o vídeo dá pico em 72 h, a comunidade dá em meses. Sem a cadência de pé, o
+degrau 3 fica FORA do roteiro (fica só star → issue) até estar.
+
 ## A métrica-âncora do motor de co-criação
 
 Este motor mede **co-criação**, não vaidade. North-star por projeto:
@@ -143,6 +175,37 @@ na janela de 7 dias após um episódio com o repo em pauta.
 **Alvo sugerido pra 1ª rodada** (a cravar no briefing/metas do canal): fechar um período de
 ~6 meses com **≥ 1 projeto ativo, ≥ 25 co-criadores e ≥ 10 membros da comunidade vindos do
 open-code**. Régua de plantio — sobe quando bater.
+
+### A régua de PRESENÇA (a única coisa que não é vaidade)
+
+> *"quantas pessoas realmente, se você for fazer um evento, elas vão lá pro teu evento? E
+> quantas pessoas estão trocando na sua comunidade de fato? Acho que o futuro é comunidade"*
+> — Dono do Canal Foco (fonte: `<plugin>/docs/doutrina/aprendizado-youtube-br.md` [34:21])
+
+O contexto é duro e vale para qualquer nicho: **audiência está ficando barata e vai valer
+cada vez menos**. O que resiste é presença. Dois testes, e nenhum é contagem de cadastro:
+1. **Evento** — quantos apareceriam de fato se marcasse um encontro (ver Degrau 4)?
+2. **Troca** — quantos estão trocando **entre si**, sem ser com o criador?
+
+Tradução direta: o KPI de comunidade é **PR e issue aberta por TERCEIRO nos repos** — não
+membro no Discord, não gente no grupo. É exatamente por isso que a âncora CC exige issue
+acionável ou PR mergeado; a régua de presença não muda a âncora, ela explica por que ela é
+essa. **Tensão com o alvo acima** ("≥10 membros vindos do open-code"): membro é dinheiro
+(monetização), presença é comunidade. Os dois números ficam e nenhum substitui o outro —
+só nunca reporte contagem de membro como prova de comunidade.
+
+**Inscrito é da mesma família.** João Curry (971k inscritos): *"inscrito no YouTube é uma
+métrica de vaidade, porque ela não serve para mais nada"* [67:35], porque *"o hábito de
+consumo das pessoas não é receber uma notificação e clicar nela, porque o cara recebe
+notificação o dia inteiro"* [67:02]. Renato Cariani completa: *"o desafio do YouTube é
+manter engajamento, porque as pessoas esquecem de se desinscrever de um canal"* [05:55]
+(fonte: `<plugin>/docs/doutrina/aprendizado-youtube-br.md`). O que muda no episódio Open Code:
+- **Corta o "ativa o sininho"** do fechamento — CTA morto queimando os segundos mais caros
+  do vídeo, os que deveriam empurrar para o repo.
+- No lugar, CTA que gera **sinal real**: comentário com a dúvida ESPECÍFICA de uso
+  (*"que parte do seu caso quebraria com isso?"*) ou o clique na issue.
+- A meta de inscritos de `metas.md` é **consequência**, não alavanca. Puxe CC, stars e
+  membros — o inscrito vem atrás.
 
 ### Como medir (dado, não achismo)
 - **Stars / contribuidores / issues abertas** do repo — GitHub API, uma linha:
@@ -176,9 +239,18 @@ mesmo ecossistema, não projeto solto.
 - ❌ Contar star como co-criação → ✅ âncora = issue acionável/PR; star é apoio.
 - ❌ Prometer projeto e sumir → ✅ loop: creditar o episódio anterior abre o próximo.
 - ❌ Projeto sem oferta amarrada → ✅ toda série puxa a comunidade (MRR).
+- ❌ "Ativa o sininho" no fechamento → ✅ comentário com a dúvida específica de uso ou
+  clique na issue (inscrito é vaidade; notificação ninguém abre).
+- ❌ Reportar nº de membros/inscritos como prova de comunidade → ✅ presença: PR/issue de
+  terceiro e quem apareceria num encontro.
+- ❌ Anunciar a comunidade sem cadência de pé → ✅ 1 post/dia útil sustentado ANTES de o
+  vídeo citar o degrau 3.
 
 ## Onde as coisas estão
 - Briefing/onboarding/vault do canal: voz e ângulo, métricas-âncora, metas e roadmap do
-  motor de co-criação, e o padrão de UTM/atribuição.
+  motor de co-criação, e o padrão de UTM/atribuição (`metas.md`, `perfil-canal.md`).
+- `<plugin>/docs/doutrina/aprendizado-youtube-br.md` — imersão BR (presença > membros,
+  vaidade do inscrito, encontro presencial de nicho, cadência antes de anunciar).
+- UTM/atribuição: `<plugin>/docs/doutrina/metodo-geo.md` e a skill `youtube-revenue-tracking`.
 - Repo-exemplo e link da comunidade: definidos no vault do canal
   (`github.com/<seu-usuario>/<REPO>` e `<link-da-sua-comunidade>`).

@@ -2,19 +2,25 @@
   "name": "youtube-remotion-scenes",
   "version": "1.0.0",
   "private": true,
-  "description": "Cenas de overlay (alpha) de motion kinetic para vídeos do YouTube (projeto de exemplo)",
+  "description": "Cenas de motion (overlay com alpha ou tela cheia) para vídeos do YouTube — biblioteca do kit youtube-growth",
   "scripts": {
     "studio": "remotion studio",
-    "render": "remotion render"
+    "render": "remotion render",
+    "still": "remotion still",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@remotion/cli": "4.0.486",
-    "@remotion/google-fonts": "4.0.486",
-    "@remotion/zod-types": "4.0.486",
+    "@remotion/cli": "4.0.545",
+    "@remotion/effects": "4.0.545",
+    "@remotion/google-fonts": "4.0.545",
+    "@remotion/layout-utils": "4.0.545",
+    "@remotion/motion-blur": "4.0.545",
+    "@remotion/noise": "4.0.545",
+    "@remotion/transitions": "4.0.545",
     "react": "19.0.0",
     "react-dom": "19.0.0",
-    "remotion": "4.0.486",
-    "zod": "3.23.8"
+    "remotion": "4.0.545",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@types/react": "19.0.0",

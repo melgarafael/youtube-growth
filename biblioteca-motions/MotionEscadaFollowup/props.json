@@ -1,0 +1,48 @@
+{
+ "durF": 186,
+ "impactFrame": 166,
+ "transparent": true,
+ "anchor": "center",
+ "caixa": [
+  600,
+  480,
+  1060,
+  990
+ ],
+ "fase": "morre",
+ "degraus": 5,
+ "degrauW": 96,
+ "degrauH": 14,
+ "dx": 62,
+ "dy": 92,
+ "origem": [
+  660,
+  940
+ ],
+ "degrauQuebrado": 4,
+ "rotuloDegrau": "PREÇO",
+ "rotuloPx": 44,
+ "frameNomeia": 68,
+ "frameSome": 166,
+ "frameCai": 172,
+ "hops": [
+  23,
+  43,
+  50
+ ],
+ "escadas": 1,
+ "offsetX": [
+  -56,
+  0,
+  56
+ ],
+ "escalaLateral": 0.84,
+ "degrauInicial": 3,
+ "corTrilha": "#4DD0E1",
+ "corAlerta": "#FFC24B",
+ "corMorto": "#2A3340",
+ "scrim": 0.4,
+ "poeira": true,
+ "fadeInF": 9,
+ "fadeOutF": 11
+}

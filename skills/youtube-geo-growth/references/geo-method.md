@@ -82,7 +82,7 @@ pedirem nos comentários); (3) artigo no LinkedIn com deep-links de timestamp.
   **aumentar, não substituir**: preservar links e voz do usuário.
 
 ## Fluxo de trabalho por vídeo (resumo operacional)
-1. `yt.py get <id>` → backup em `~/.youtube-seo/backup/<id>.json`.
+1. `bin/yt get <id>` → backup em `$YTG_CONFIG_DIR/backup/<id>.json`.
 2. `transcript.py <id>` → ler a transcrição consolidada.
 3. Cortar chapters nas viradas reais; escrever bloco-resposta + "o que você vai ver".
 4. Aplicar UTM pela regra (só onde falta, domínio próprio).

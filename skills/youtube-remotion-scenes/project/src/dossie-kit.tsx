@@ -1,6 +1,3 @@
-// Kit compartilhado das cenas v2 "Dossiê" NOVAS (docs/identidade-visual.md).
-// Arquivo NOVO e isolado — não toca em Root/index/DossieCena (editados por outro agente).
-// Reúne os tokens v2, as fontes (Inter/Caveat) e o fundo bokeh, iguais aos da DossieCena.
 import { useCurrentFrame, useVideoConfig } from "remotion";
 import { loadFont as loadInter } from "@remotion/google-fonts/Inter";
 import { loadFont as loadCaveat } from "@remotion/google-fonts/Caveat";
@@ -12,7 +9,6 @@ export const SANS = loadInter("normal", {
 export const HAND = loadCaveat("normal", { weights: ["400", "700"], subsets: ["latin"] })
   .fontFamily;
 
-// Tokens v2 "Dossiê". Sem roxo.
 export const V2 = {
   bgDeep: "#0A0E24",
   bgMid: "#141B3C",
@@ -24,14 +20,12 @@ export const V2 = {
   highlight: "#EEEA5A",
 } as const;
 
-// prefers-reduced-motion: prop tem prioridade; senão consulta o SO.
 export const shouldReduceMotion = (propOverride?: boolean): boolean => {
   if (propOverride !== undefined) return propOverride;
   if (typeof window === "undefined" || !window.matchMedia) return false;
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 };
 
-// R$ inteiro pt-BR (o dinheiro subindo).
 export const brl = (v: number) =>
   new Intl.NumberFormat("pt-BR", {
     style: "currency",
@@ -39,7 +33,6 @@ export const brl = (v: number) =>
     maximumFractionDigits: 0,
   }).format(Math.round(v));
 
-// Bokeh: luzes grandes desfocadas em deriva lenta (parallax). Estáticas p/ reduced.
 const BOKEH = [
   { x: 18, y: 24, r: 520, color: V2.bokehB, op: 0.32, ax: 40, ay: 24, ph: 0 },
   { x: 74, y: 30, r: 620, color: V2.bokehA, op: 0.28, ax: 34, ay: 30, ph: 1.7 },

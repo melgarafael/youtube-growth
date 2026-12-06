@@ -1,0 +1,64 @@
+{
+ "durF": 254,
+ "impactFrame": 12,
+ "fadeInF": 6,
+ "fadeOutF": 8,
+ "transparent": true,
+ "zona": [
+  1480,
+  0,
+  1920,
+  540
+ ],
+ "carcRect": [
+  1540,
+  112,
+  340,
+  330
+ ],
+ "scrimRect": [
+  1540,
+  64,
+  340,
+  431
+ ],
+ "scrimFade": [
+  70,
+  70,
+  60,
+  70
+ ],
+ "scrimOp": 0.86,
+ "railY": 470,
+ "railX0": 1520,
+ "railX1": 1900,
+ "railMarcaX": 1710,
+ "railMarcaH": 18,
+ "railCasing": 5,
+ "nBaias": 6,
+ "nasceF": 6,
+ "fitaAbsorveF": 26,
+ "pulsosF": 34,
+ "pulsosOffsets": [
+  0,
+  10,
+  18,
+  24
+ ],
+ "cacosF": 75,
+ "cacosPicoF": 83,
+ "nCacos": 7,
+ "feedbacksF": 119,
+ "nFeedbacks": 5,
+ "staggerFeedbackF": 2.7,
+ "hatersF": 200,
+ "nHaters": 3,
+ "staggerHaterF": 18,
+ "vooBalaoF": 17,
+ "vooHaterF": 9,
+ "balaoEscala": 0.42,
+ "corCorpo": "#FFC24B",
+ "corPulso": "#4DD0E1",
+ "corCaco": "#E4574C",
+ "carcFolga": 0
+}

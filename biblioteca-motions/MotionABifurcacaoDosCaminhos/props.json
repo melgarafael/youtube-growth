@@ -1,0 +1,20 @@
+{
+ "durF": 132,
+ "impactFrame": 12,
+ "degrausF": 21,
+ "blocoF": 70,
+ "picoF": 115,
+ "fadeOutF": 8,
+ "scrimOp": 0,
+ "nodeX": 610,
+ "nodeY": 402,
+ "topY": 318,
+ "escadaX": 510,
+ "escadaY": 500,
+ "lisoX": 716,
+ "lisoY": 512,
+ "traco": 18,
+ "corTrilho": "#FFC24B",
+ "corPulso": "#4DD0E1",
+ "transparent": true
+}

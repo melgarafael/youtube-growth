@@ -1,0 +1,667 @@
+schema: "paperclip/v1"
+agents:
+  diretor-do-canal:
+    role: "ceo"
+    capabilities: "Recebe os pedidos do dono, encaminha para Edição ou Crescimento, junta as decisões em lote."
+    adapter:
+      type: "claude_local"
+      config:
+        engine: "cli"
+        model: "claude-opus-5-5"
+        dangerouslySkipPermissions: true
+    runtime:
+      heartbeat:
+        enabled: false
+        wakeOnDemand: true
+        maxConcurrentRuns: 1
+        skipTimerWhenNoActionableWork: true
+    permissions:
+      canCreateAgents: false
+    permissionGrants:
+      - permissionKey: "tasks:assign"
+      - permissionKey: "tasks:manage_active_checkouts"
+      - permissionKey: "tools:use"
+    inputs:
+      env:
+        YTG_PLUGIN:
+          description: "Raiz do kit youtube-growth instalado"
+          kind: "plain"
+          default: "/home/paperclip/youtube-growth"
+          portability: "system_dependent"
+          requirement: "optional"
+        YTG_CANAL:
+          description: "Vault do canal (gerado pelo onboarding)"
+          kind: "plain"
+          default: "/home/paperclip/canal"
+          portability: "system_dependent"
+          requirement: "optional"
+        YTG_EDICOES:
+          description: "Uma pasta por vídeo em edição"
+          kind: "plain"
+          default: "/home/paperclip/edicoes"
+          portability: "system_dependent"
+          requirement: "optional"
+        YTG_CONFIG_DIR:
+          description: "Credencial do YouTube e venv"
+          kind: "plain"
+          default: "/home/paperclip/.config/youtube-growth"
+          portability: "system_dependent"
+          requirement: "optional"
+        YTG_RENDER_MEM:
+          description: "Teto de memória de cada render (com-teto.sh)"
+          kind: "plain"
+          default: "3G"
+          portability: "portable"
+          requirement: "optional"
+        YTG_RENDER_CONCURRENCY:
+          description: "Concorrência do Remotion dentro do teto"
+          kind: "plain"
+          default: "2"
+          portability: "portable"
+          requirement: "optional"
+  chefe-de-edicao:
+    role: "pm"
+    capabilities: "Abre o job, desenha o pipeline pelo prazo, passa o bastão entre as fases e leva os portões ao dono."
+    adapter:
+      type: "claude_local"
+      config:
+        engine: "cli"
+        model: "claude-opus-5-5"
+        dangerouslySkipPermissions: true
+    runtime:
+      heartbeat:
+        enabled: false
+        wakeOnDemand: true
+        maxConcurrentRuns: 1
+        skipTimerWhenNoActionableWork: true
+    permissions:
+      canCreateAgents: false
+    permissionGrants:
+      - permissionKey: "tasks:assign"
+      - permissionKey: "tasks:manage_active_checkouts"
+      - permissionKey: "tools:use"
+    inputs:
+      env:
+        YTG_PLUGIN:
+          description: "Raiz do kit youtube-growth instalado"
+          kind: "plain"
+          default: "/home/paperclip/youtube-growth"
+          portability: "system_dependent"
+          requirement: "optional"
+        YTG_CANAL:
+          description: "Vault do canal (gerado pelo onboarding)"
+          kind: "plain"
+          default: "/home/paperclip/canal"
+          portability: "system_dependent"
+          requirement: "optional"
+        YTG_EDICOES:
+          description: "Uma pasta por vídeo em edição"
+          kind: "plain"
+          default: "/home/paperclip/edicoes"
+          portability: "system_dependent"
+          requirement: "optional"
+        YTG_CONFIG_DIR:
+          description: "Credencial do YouTube e venv"
+          kind: "plain"
+          default: "/home/paperclip/.config/youtube-growth"
+          portability: "system_dependent"
+          requirement: "optional"
+        YTG_RENDER_MEM:
+          description: "Teto de memória de cada render (com-teto.sh)"
+          kind: "plain"
+          default: "3G"
+          portability: "portable"
+          requirement: "optional"
+        YTG_RENDER_CONCURRENCY:
+          description: "Concorrência do Remotion dentro do teto"
+          kind: "plain"
+          default: "2"
+          portability: "portable"
+          requirement: "optional"
+  analista-de-footage:
+    role: "engineer"
+    capabilities: "Transcrição resumível com tempo por palavra, classificação câmera × tela, pico de áudio, caça de buracos e mapa emocional."
+    adapter:
+      type: "claude_local"
+      config:
+        engine: "cli"
+        model: "claude-sonnet-5-5"
+        dangerouslySkipPermissions: true
+    runtime:
+      heartbeat:
+        enabled: false
+        wakeOnDemand: true
+        maxConcurrentRuns: 1
+        skipTimerWhenNoActionableWork: true
+    permissions:
+      canCreateAgents: false
+    permissionGrants:
+      - permissionKey: "tasks:assign"
+      - permissionKey: "tasks:manage_active_checkouts"
+      - permissionKey: "tools:use"
+    inputs:
+      env:
+        YTG_PLUGIN:
+          description: "Raiz do kit youtube-growth instalado"
+          kind: "plain"
+          default: "/home/paperclip/youtube-growth"
+          portability: "system_dependent"
+          requirement: "optional"
+        YTG_CANAL:
+          description: "Vault do canal (gerado pelo onboarding)"
+          kind: "plain"
+          default: "/home/paperclip/canal"
+          portability: "system_dependent"
+          requirement: "optional"
+        YTG_EDICOES:
+          description: "Uma pasta por vídeo em edição"
+          kind: "plain"
+          default: "/home/paperclip/edicoes"
+          portability: "system_dependent"
+          requirement: "optional"
+        YTG_CONFIG_DIR:
+          description: "Credencial do YouTube e venv"
+          kind: "plain"
+          default: "/home/paperclip/.config/youtube-growth"
+          portability: "system_dependent"
+          requirement: "optional"
+        YTG_RENDER_MEM:
+          description: "Teto de memória de cada render (com-teto.sh)"
+          kind: "plain"
+          default: "3G"
+          portability: "portable"
+          requirement: "optional"
+        YTG_RENDER_CONCURRENCY:
+          description: "Concorrência do Remotion dentro do teto"
+          kind: "plain"
+          default: "2"
+          portability: "portable"
+          requirement: "optional"
+  roteirista-de-cenas:
+    role: "designer"
+    capabilities: "Decide o que entra na tela e quando, pela doutrina de cenas, pela linguagem visual do canal e pelo relógio do arranque."
+    adapter:
+      type: "claude_local"
+      config:
+        engine: "cli"
+        model: "claude-opus-5-5"
+        dangerouslySkipPermissions: true
+    runtime:
+      heartbeat:
+        enabled: false
+        wakeOnDemand: true
+        maxConcurrentRuns: 1
+        skipTimerWhenNoActionableWork: true
+    permissions:
+      canCreateAgents: false
+    permissionGrants:
+      - permissionKey: "tasks:assign"
+      - permissionKey: "tasks:manage_active_checkouts"
+      - permissionKey: "tools:use"
+    inputs:
+      env:
+        YTG_PLUGIN:
+          description: "Raiz do kit youtube-growth instalado"
+          kind: "plain"
+          default: "/home/paperclip/youtube-growth"
+          portability: "system_dependent"
+          requirement: "optional"
+        YTG_CANAL:
+          description: "Vault do canal (gerado pelo onboarding)"
+          kind: "plain"
+          default: "/home/paperclip/canal"
+          portability: "system_dependent"
+          requirement: "optional"
+        YTG_EDICOES:
+          description: "Uma pasta por vídeo em edição"
+          kind: "plain"
+          default: "/home/paperclip/edicoes"
+          portability: "system_dependent"
+          requirement: "optional"
+        YTG_CONFIG_DIR:
+          description: "Credencial do YouTube e venv"
+          kind: "plain"
+          default: "/home/paperclip/.config/youtube-growth"
+          portability: "system_dependent"
+          requirement: "optional"
+        YTG_RENDER_MEM:
+          description: "Teto de memória de cada render (com-teto.sh)"
+          kind: "plain"
+          default: "3G"
+          portability: "portable"
+          requirement: "optional"
+        YTG_RENDER_CONCURRENCY:
+          description: "Concorrência do Remotion dentro do teto"
+          kind: "plain"
+          default: "2"
+          portability: "portable"
+          requirement: "optional"
+  construtor-de-cenas:
+    role: "engineer"
+    capabilities: "Componentes Remotion na linguagem visual do canal, registro na biblioteca e still de prova por cena."
+    adapter:
+      type: "claude_local"
+      config:
+        engine: "cli"
+        model: "claude-opus-5-5"
+        dangerouslySkipPermissions: true
+    runtime:
+      heartbeat:
+        enabled: false
+        wakeOnDemand: true
+        maxConcurrentRuns: 1
+        skipTimerWhenNoActionableWork: true
+    permissions:
+      canCreateAgents: false
+    permissionGrants:
+      - permissionKey: "tasks:assign"
+      - permissionKey: "tasks:manage_active_checkouts"
+      - permissionKey: "tools:use"
+    inputs:
+      env:
+        YTG_PLUGIN:
+          description: "Raiz do kit youtube-growth instalado"
+          kind: "plain"
+          default: "/home/paperclip/youtube-growth"
+          portability: "system_dependent"
+          requirement: "optional"
+        YTG_CANAL:
+          description: "Vault do canal (gerado pelo onboarding)"
+          kind: "plain"
+          default: "/home/paperclip/canal"
+          portability: "system_dependent"
+          requirement: "optional"
+        YTG_EDICOES:
+          description: "Uma pasta por vídeo em edição"
+          kind: "plain"
+          default: "/home/paperclip/edicoes"
+          portability: "system_dependent"
+          requirement: "optional"
+        YTG_CONFIG_DIR:
+          description: "Credencial do YouTube e venv"
+          kind: "plain"
+          default: "/home/paperclip/.config/youtube-growth"
+          portability: "system_dependent"
+          requirement: "optional"
+        YTG_RENDER_MEM:
+          description: "Teto de memória de cada render (com-teto.sh)"
+          kind: "plain"
+          default: "3G"
+          portability: "portable"
+          requirement: "optional"
+        YTG_RENDER_CONCURRENCY:
+          description: "Concorrência do Remotion dentro do teto"
+          kind: "plain"
+          default: "2"
+          portability: "portable"
+          requirement: "optional"
+  sincronizador:
+    role: "engineer"
+    capabilities: "Âncora de fala por palavra, geração e validação do EDL por script, ritmo, câmera e punch-in."
+    adapter:
+      type: "claude_local"
+      config:
+        engine: "cli"
+        model: "claude-sonnet-5-5"
+        dangerouslySkipPermissions: true
+    runtime:
+      heartbeat:
+        enabled: false
+        wakeOnDemand: true
+        maxConcurrentRuns: 1
+        skipTimerWhenNoActionableWork: true
+    permissions:
+      canCreateAgents: false
+    permissionGrants:
+      - permissionKey: "tasks:assign"
+      - permissionKey: "tasks:manage_active_checkouts"
+      - permissionKey: "tools:use"
+    inputs:
+      env:
+        YTG_PLUGIN:
+          description: "Raiz do kit youtube-growth instalado"
+          kind: "plain"
+          default: "/home/paperclip/youtube-growth"
+          portability: "system_dependent"
+          requirement: "optional"
+        YTG_CANAL:
+          description: "Vault do canal (gerado pelo onboarding)"
+          kind: "plain"
+          default: "/home/paperclip/canal"
+          portability: "system_dependent"
+          requirement: "optional"
+        YTG_EDICOES:
+          description: "Uma pasta por vídeo em edição"
+          kind: "plain"
+          default: "/home/paperclip/edicoes"
+          portability: "system_dependent"
+          requirement: "optional"
+        YTG_CONFIG_DIR:
+          description: "Credencial do YouTube e venv"
+          kind: "plain"
+          default: "/home/paperclip/.config/youtube-growth"
+          portability: "system_dependent"
+          requirement: "optional"
+        YTG_RENDER_MEM:
+          description: "Teto de memória de cada render (com-teto.sh)"
+          kind: "plain"
+          default: "3G"
+          portability: "portable"
+          requirement: "optional"
+        YTG_RENDER_CONCURRENCY:
+          description: "Concorrência do Remotion dentro do teto"
+          kind: "plain"
+          default: "2"
+          portability: "portable"
+          requirement: "optional"
+  montador:
+    role: "devops"
+    capabilities: "Montagem por overlay, áudio encodado uma vez, render com teto de recursos e vigia de progresso."
+    adapter:
+      type: "claude_local"
+      config:
+        engine: "cli"
+        model: "claude-sonnet-5-5"
+        dangerouslySkipPermissions: true
+    runtime:
+      heartbeat:
+        enabled: false
+        wakeOnDemand: true
+        maxConcurrentRuns: 1
+        skipTimerWhenNoActionableWork: true
+    permissions:
+      canCreateAgents: false
+    permissionGrants:
+      - permissionKey: "tasks:assign"
+      - permissionKey: "tasks:manage_active_checkouts"
+      - permissionKey: "tools:use"
+    inputs:
+      env:
+        YTG_PLUGIN:
+          description: "Raiz do kit youtube-growth instalado"
+          kind: "plain"
+          default: "/home/paperclip/youtube-growth"
+          portability: "system_dependent"
+          requirement: "optional"
+        YTG_CANAL:
+          description: "Vault do canal (gerado pelo onboarding)"
+          kind: "plain"
+          default: "/home/paperclip/canal"
+          portability: "system_dependent"
+          requirement: "optional"
+        YTG_EDICOES:
+          description: "Uma pasta por vídeo em edição"
+          kind: "plain"
+          default: "/home/paperclip/edicoes"
+          portability: "system_dependent"
+          requirement: "optional"
+        YTG_CONFIG_DIR:
+          description: "Credencial do YouTube e venv"
+          kind: "plain"
+          default: "/home/paperclip/.config/youtube-growth"
+          portability: "system_dependent"
+          requirement: "optional"
+        YTG_RENDER_MEM:
+          description: "Teto de memória de cada render (com-teto.sh)"
+          kind: "plain"
+          default: "3G"
+          portability: "portable"
+          requirement: "optional"
+        YTG_RENDER_CONCURRENCY:
+          description: "Concorrência do Remotion dentro do teto"
+          kind: "plain"
+          default: "2"
+          portability: "portable"
+          requirement: "optional"
+  conferente:
+    role: "qa"
+    capabilities: "Conferência do master cena a cena, portão de dado pessoal com controle positivo, áudio e duração."
+    adapter:
+      type: "claude_local"
+      config:
+        engine: "cli"
+        model: "claude-opus-5-5"
+        dangerouslySkipPermissions: true
+    runtime:
+      heartbeat:
+        enabled: false
+        wakeOnDemand: true
+        maxConcurrentRuns: 1
+        skipTimerWhenNoActionableWork: true
+    permissions:
+      canCreateAgents: false
+    permissionGrants:
+      - permissionKey: "tasks:assign"
+      - permissionKey: "tasks:manage_active_checkouts"
+      - permissionKey: "tools:use"
+    inputs:
+      env:
+        YTG_PLUGIN:
+          description: "Raiz do kit youtube-growth instalado"
+          kind: "plain"
+          default: "/home/paperclip/youtube-growth"
+          portability: "system_dependent"
+          requirement: "optional"
+        YTG_CANAL:
+          description: "Vault do canal (gerado pelo onboarding)"
+          kind: "plain"
+          default: "/home/paperclip/canal"
+          portability: "system_dependent"
+          requirement: "optional"
+        YTG_EDICOES:
+          description: "Uma pasta por vídeo em edição"
+          kind: "plain"
+          default: "/home/paperclip/edicoes"
+          portability: "system_dependent"
+          requirement: "optional"
+        YTG_CONFIG_DIR:
+          description: "Credencial do YouTube e venv"
+          kind: "plain"
+          default: "/home/paperclip/.config/youtube-growth"
+          portability: "system_dependent"
+          requirement: "optional"
+        YTG_RENDER_MEM:
+          description: "Teto de memória de cada render (com-teto.sh)"
+          kind: "plain"
+          default: "3G"
+          portability: "portable"
+          requirement: "optional"
+        YTG_RENDER_CONCURRENCY:
+          description: "Concorrência do Remotion dentro do teto"
+          kind: "plain"
+          default: "2"
+          portability: "portable"
+          requirement: "optional"
+  estrategista-de-pauta:
+    role: "researcher"
+    capabilities: "Radar de tendências, benchmark por velocidade e outlier, plano de vídeo com enxerto narrativo."
+    adapter:
+      type: "claude_local"
+      config:
+        engine: "cli"
+        model: "claude-opus-5-5"
+        dangerouslySkipPermissions: true
+    runtime:
+      heartbeat:
+        enabled: false
+        wakeOnDemand: true
+        maxConcurrentRuns: 1
+        skipTimerWhenNoActionableWork: true
+    permissions:
+      canCreateAgents: false
+    permissionGrants:
+      - permissionKey: "tasks:assign"
+      - permissionKey: "tasks:manage_active_checkouts"
+      - permissionKey: "tools:use"
+    inputs:
+      env:
+        YTG_PLUGIN:
+          description: "Raiz do kit youtube-growth instalado"
+          kind: "plain"
+          default: "/home/paperclip/youtube-growth"
+          portability: "system_dependent"
+          requirement: "optional"
+        YTG_CANAL:
+          description: "Vault do canal (gerado pelo onboarding)"
+          kind: "plain"
+          default: "/home/paperclip/canal"
+          portability: "system_dependent"
+          requirement: "optional"
+        YTG_EDICOES:
+          description: "Uma pasta por vídeo em edição"
+          kind: "plain"
+          default: "/home/paperclip/edicoes"
+          portability: "system_dependent"
+          requirement: "optional"
+        YTG_CONFIG_DIR:
+          description: "Credencial do YouTube e venv"
+          kind: "plain"
+          default: "/home/paperclip/.config/youtube-growth"
+          portability: "system_dependent"
+          requirement: "optional"
+        YTG_RENDER_MEM:
+          description: "Teto de memória de cada render (com-teto.sh)"
+          kind: "plain"
+          default: "3G"
+          portability: "portable"
+          requirement: "optional"
+        YTG_RENDER_CONCURRENCY:
+          description: "Concorrência do Remotion dentro do teto"
+          kind: "plain"
+          default: "2"
+          portability: "portable"
+          requirement: "optional"
+  chefe-de-packaging:
+    role: "designer"
+    capabilities: "Sprint de packaging, conceito e prompt de capa, os especialistas de comportamento, plataforma e design, LEDGER."
+    adapter:
+      type: "claude_local"
+      config:
+        engine: "cli"
+        model: "claude-opus-5-5"
+        dangerouslySkipPermissions: true
+    runtime:
+      heartbeat:
+        enabled: false
+        wakeOnDemand: true
+        maxConcurrentRuns: 1
+        skipTimerWhenNoActionableWork: true
+    permissions:
+      canCreateAgents: false
+    permissionGrants:
+      - permissionKey: "tasks:assign"
+      - permissionKey: "tasks:manage_active_checkouts"
+      - permissionKey: "tools:use"
+    inputs:
+      env:
+        YTG_PLUGIN:
+          description: "Raiz do kit youtube-growth instalado"
+          kind: "plain"
+          default: "/home/paperclip/youtube-growth"
+          portability: "system_dependent"
+          requirement: "optional"
+        YTG_CANAL:
+          description: "Vault do canal (gerado pelo onboarding)"
+          kind: "plain"
+          default: "/home/paperclip/canal"
+          portability: "system_dependent"
+          requirement: "optional"
+        YTG_EDICOES:
+          description: "Uma pasta por vídeo em edição"
+          kind: "plain"
+          default: "/home/paperclip/edicoes"
+          portability: "system_dependent"
+          requirement: "optional"
+        YTG_CONFIG_DIR:
+          description: "Credencial do YouTube e venv"
+          kind: "plain"
+          default: "/home/paperclip/.config/youtube-growth"
+          portability: "system_dependent"
+          requirement: "optional"
+        YTG_RENDER_MEM:
+          description: "Teto de memória de cada render (com-teto.sh)"
+          kind: "plain"
+          default: "3G"
+          portability: "portable"
+          requirement: "optional"
+        YTG_RENDER_CONCURRENCY:
+          description: "Concorrência do Remotion dentro do teto"
+          kind: "plain"
+          default: "2"
+          portability: "portable"
+          requirement: "optional"
+  publicador:
+    role: "general"
+    capabilities: "Backup antes de gravar, descrição e capítulos por âncora de fala, legenda limpa, cortes verticais, releitura pela API."
+    adapter:
+      type: "claude_local"
+      config:
+        engine: "cli"
+        model: "claude-sonnet-5-5"
+        dangerouslySkipPermissions: true
+    runtime:
+      heartbeat:
+        enabled: false
+        wakeOnDemand: true
+        maxConcurrentRuns: 1
+        skipTimerWhenNoActionableWork: true
+    permissions:
+      canCreateAgents: false
+    permissionGrants:
+      - permissionKey: "tasks:assign"
+      - permissionKey: "tasks:manage_active_checkouts"
+      - permissionKey: "tools:use"
+    inputs:
+      env:
+        YTG_PLUGIN:
+          description: "Raiz do kit youtube-growth instalado"
+          kind: "plain"
+          default: "/home/paperclip/youtube-growth"
+          portability: "system_dependent"
+          requirement: "optional"
+        YTG_CANAL:
+          description: "Vault do canal (gerado pelo onboarding)"
+          kind: "plain"
+          default: "/home/paperclip/canal"
+          portability: "system_dependent"
+          requirement: "optional"
+        YTG_EDICOES:
+          description: "Uma pasta por vídeo em edição"
+          kind: "plain"
+          default: "/home/paperclip/edicoes"
+          portability: "system_dependent"
+          requirement: "optional"
+        YTG_CONFIG_DIR:
+          description: "Credencial do YouTube e venv"
+          kind: "plain"
+          default: "/home/paperclip/.config/youtube-growth"
+          portability: "system_dependent"
+          requirement: "optional"
+        YTG_RENDER_MEM:
+          description: "Teto de memória de cada render (com-teto.sh)"
+          kind: "plain"
+          default: "3G"
+          portability: "portable"
+          requirement: "optional"
+        YTG_RENDER_CONCURRENCY:
+          description: "Concorrência do Remotion dentro do teto"
+          kind: "plain"
+          default: "2"
+          portability: "portable"
+          requirement: "optional"
+company:
+  requireBoardApprovalForNewAgents: true
+schemaVersion: 7
+sidebar:
+  agents:
+    - "diretor-do-canal"
+    - "chefe-de-edicao"
+    - "analista-de-footage"
+    - "roteirista-de-cenas"
+    - "construtor-de-cenas"
+    - "sincronizador"
+    - "montador"
+    - "conferente"
+    - "estrategista-de-pauta"
+    - "chefe-de-packaging"
+    - "publicador"

@@ -52,6 +52,24 @@ credencial OAuth do canal (skill `connect`). O cruzamento com o canal usa
    (dinheiro/cliente/erro), a **zona de risco** (maior trecho sem gancho) e os CTAs com
    timestamp. O JSON também sai no stdout; a transcrição completa fica em `/tmp/tr_<id>.txt`.
    - Vídeo do próprio usuário privado/agendado: acrescentar `--owner`.
+   - **Criador estrangeiro (benchmark de craft fora do nicho):** as heurísticas de stakes do
+     scan são palavras-chave em português → rodar o scan cheio num vídeo em inglês dá lixo.
+     Puxe a legenda direto (`yt-dlp --skip-download --write-auto-subs --sub-langs "en-orig,en"
+     --convert-subs srt <url>`), leia inteira e destile o craft à mão.
+
+2b. **Medir a EDIÇÃO (quando a pergunta é "como esse vídeo é editado?"):**
+   ```bash
+   python3 <plugin>/skills/youtube-learn-from-videos/scripts/medir_edicao.py <video.mp4> \
+     --saida drafts/aprendizado-<videoId>
+   ```
+   Baixe o vídeo em 480p (`yt-dlp -f "bv*[height<=480]+ba"`; se der 403, o yt-dlp está velho).
+   Sai o dado duro sem gastar leitura: trocas visuais por minuto (minuto a minuto), duração dos
+   planos (mediana, p90, os mais longos), pausas que o editor deixou no ar, e **tiras de 30
+   frames** (2 min por tira) para olhar a edição sem assistir. Abra 4-6 tiras — hook, o trecho
+   mais denso, o mais parado e o CTA —, não todas. Rode o mesmo script num vídeo do canal do
+   usuário para ter a comparação lado a lado. O número de trocas é o PISO do estímulo visual
+   (overlay pequeno num canto não conta como troca). Só precisa de `ffmpeg`/`ffprobe`;
+   `--check` roda o autoteste.
 
 3. **Ler a transcrição INTEIRA** (`/tmp/tr_<id>.txt`) — o dado aponta ONDE olhar; o
    padrão narrativo só aparece lendo. Não pule esta etapa.
@@ -88,6 +106,7 @@ credencial OAuth do canal (skill `connect`). O cruzamento com o canal usa
   nicho do canal e a um dado (o número do scan ou do `analytics`).
 
 ## Arquivos
+- `scripts/medir_edicao.py` — mede a edição (trocas/min, planos, pausas) e gera as tiras de frames.
 - `scripts/retention_scan.py` — transcreve (reusa `transcript.py`) + mede retenção +
   escreve o scaffold do relatório. O julgamento (seções 2–5) é do agente.
 - Saída: `drafts/aprendizado-<videoId>.md`. Transcrição bruta: `/tmp/tr_<id>.txt`.

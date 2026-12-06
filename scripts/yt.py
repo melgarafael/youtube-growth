@@ -94,14 +94,36 @@ def set_caption(vid, srtfile, lang="pt", name="pt-corrigida"):
     y = svc()
     body = {"snippet": {"videoId": vid, "language": lang, "name": name, "isDraft": False}}
     media = MediaFileUpload(srtfile, mimetype="application/octet-stream", resumable=False)
+    # reenvio: a API recusa insert com mesmo language+name (409 captionExists) → atualiza a faixa
+    old = [c for c in y.captions().list(part="snippet", videoId=vid).execute().get("items", [])
+           if c["snippet"]["language"] == lang and c["snippet"]["name"] == name]
+    if old:
+        y.captions().update(part="snippet", body={"id": old[0]["id"], "snippet": {"isDraft": False}},
+                            media_body=media).execute()
+        print("LEGENDA ATUALIZADA:", vid, lang)
+        return
     y.captions().insert(part="snippet", body=body, media_body=media).execute()
     print("LEGENDA ENVIADA:", vid, lang)
+
+def set_thumb(vid, imagem):
+    mime = "image/png" if imagem.lower().endswith(".png") else "image/jpeg"
+    r = svc().thumbnails().set(videoId=vid, media_body=MediaFileUpload(imagem, mimetype=mime)).execute()
+    print("CAPA ENVIADA:", vid, r["items"][0]["default"]["url"] if r.get("items") else r)
+
+def _trava_agendado(y, vid):
+    """Vídeo agendado pelo dono não muda de privacidade nem de horário sem pedido explícito dele:
+    um update de status apaga o publishAt calado, e o lançamento perde a hora marcada."""
+    s = y.videos().list(part="status", id=vid).execute()["items"][0]["status"]
+    if s.get("publishAt") and os.environ.get("YTG_DONO_PEDIU") != "1":
+        sys.exit(f"RECUSADO: {vid} está agendado para {s['publishAt']} pelo dono. "
+                 "Só mude com pedido explícito dele (rode com YTG_DONO_PEDIU=1).")
 
 def set_status(vid, privacy, publish_at=None):
     """Agenda ou publica um vídeo JÁ enviado. privacy = public|unlisted|private.
     AGENDAR: passe publish_at em ISO 8601 UTC (ex.: 2026-08-01T13:00:00Z) — o YouTube
     exige privacyStatus=private junto do publishAt. Preserva os demais campos de status."""
     y = svc()
+    _trava_agendado(y, vid)
     cur = y.videos().list(part="status", id=vid).execute()["items"][0]["status"]
     keep = ("license", "embeddable", "publicStatsViewable", "selfDeclaredMadeForKids")
     status = {k: cur[k] for k in keep if k in cur}
@@ -189,7 +211,8 @@ def _fmt(v):
     print(f"inscritos: +{g('subscribersGained')} / -{g('subscribersLost')} | likes: {g('likes')}")
     print("(CTR de impressões: só no YouTube Studio — a Analytics API não expõe)")
     if "estimatedRevenue" in v:
-        print(f"receita estimada: {g('estimatedRevenue')} | RPM: {g('playbackBasedCpm')} | CPM: {g('cpm')}  (moeda da conta AdSense)")
+        rpm = (g("estimatedRevenue") or 0) / g("views") * 1000 if g("views") else 0
+        print(f"receita estimada: {g('estimatedRevenue')} | RPM: {rpm:.2f} | CPM por reprodução: {g('playbackBasedCpm')} | CPM: {g('cpm')}  (moeda da conta AdSense)")
     else:
         print("receita: sem dado (escopo monetário ausente ou canal sem monetização no período)")
 
@@ -208,7 +231,8 @@ if __name__ == "__main__":
      "recent": lambda: recent(sys.argv[2] if len(sys.argv) > 2 else 8),
      "update-desc": lambda: update_desc(sys.argv[2], sys.argv[3]),
      "set-snippet": lambda: set_snippet(sys.argv[2], sys.argv[3]),
-     "set-caption": lambda: set_caption(sys.argv[2], sys.argv[3]),
+     "set-caption": lambda: set_caption(sys.argv[2], sys.argv[3], *sys.argv[4:6]),  # [lang] [name]
+     "set-thumb": lambda: set_thumb(sys.argv[2], sys.argv[3]),
      "set-status": lambda: set_status(sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else "private",
                                       sys.argv[4] if len(sys.argv) > 4 else None),
      "upload": lambda: upload(sys.argv[2], sys.argv[3]),

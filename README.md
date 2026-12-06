@@ -6,7 +6,7 @@
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-black.svg)](./LICENSE)
 [![Feito para Claude Code](https://img.shields.io/badge/feito%20para-Claude%20Code-d97757.svg)](https://claude.com/claude-code)
-[![Status](https://img.shields.io/badge/status-v0.2%20%C2%B7%2014%20skills-blue.svg)](#-status--roadmap)
+[![Status](https://img.shields.io/badge/status-v1.0%20%C2%B7%2023%20skills%20%C2%B7%2011%20agentes-blue.svg)](#-status--roadmap)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#-contribuindo)
 [![pt-br](https://img.shields.io/badge/idioma-pt--br-009c3b.svg)](#)
 
@@ -21,6 +21,29 @@ Essa faz.
 `youtube-growth` conecta no seu canal **de verdade** (pela API oficial do YouTube), lê seus dados reais e monta um **segundo cérebro** sobre ele. Esse cérebro vira a base de tudo o que vem depois: achar tema, roteirizar, editar o vídeo, escrever o SEO — e otimizar pra você ser **citado por IA** (ChatGPT, Perplexity, Google AI). Open source, qualquer nicho, rodando dentro do [Claude Code](https://claude.com/claude-code).
 
 Você não configura uma ferramenta. Você contrata um time.
+
+### 🚀 Instalar em 1 passo
+
+Abra o Claude Code numa pasta vazia, arraste o arquivo [`INSTALAR-COM-CLAUDE.md`](./INSTALAR-COM-CLAUDE.md) para o chat e
+escreva **"leia e siga este arquivo"**. O Claude entrevista você sobre o canal e configura tudo, inclusive a VPS.
+
+### 🎞️ Novo na v1: o time que edita seus vídeos numa VPS
+
+Um time de **11 agentes** no [Paperclip](https://paperclip.ing) edita o vídeo bruto até o master, **sem ocupar o seu
+computador**: transcrição com tempo por palavra, mapa de cenas ancorado na fala, cenas em [Remotion](https://remotion.dev)
+com a identidade visual do seu canal (biblioteca de ~700 composições), EDL validado, montagem com teto de memória e CPU,
+conferência cena a cena e portão de dado pessoal na tela. O time para em 3 portões (mapa, cenas, master) para você
+decidir; nada é publicado sem você. Pacote em [`paperclip/`](./paperclip), passo a passo na skill `setup`.
+
+| Frente | Agentes |
+|---|---|
+| Direção | Diretor do Canal |
+| Edição | Chefe de Edição · Analista de Footage · Roteirista de Cenas · Construtor de Cenas · Sincronizador · Montador · Conferente |
+| Crescimento | Estrategista de Pauta · Chefe de Packaging · Publicador |
+
+> VPS recomendada para o time: HostGator **VPS NVMe 8** (4 vCPU, 8 GB), pelo link do criador do kit: https://www.hostgator.com.br/52708-141-3-52.html
+
+> Licença do Remotion: grátis para pessoa física e empresas de até 3 pessoas; acima disso é paga ([remotion.dev/license](https://remotion.dev/license)).
 
 ---
 

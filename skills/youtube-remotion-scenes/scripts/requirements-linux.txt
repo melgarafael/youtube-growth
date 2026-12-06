@@ -1,0 +1,6 @@
+# Dependências Python dos scripts da youtube-remotion-scenes numa VPS Linux sem GPU (Python 3.10–3.13).
+# Sistema (apt): ffmpeg, tesseract-ocr, tesseract-ocr-por, nodejs/npm, libs do Chrome headless — ver SKILL.md.
+# Mac Apple Silicon pode instalar também mlx-whisper; o transcribe_fast.py usa o que importar.
+faster-whisper==1.2.1          # transcrição em CPU (int8, word timestamps); áudio entra via ffmpeg, não via PyAV
+numpy==2.2.6                   # camera.py, transcribe_fast.py
+opencv-python-headless>=4.11.0,<4.11.1  # testado com o build .86; camera.py (YuNet), pii_ocr.py

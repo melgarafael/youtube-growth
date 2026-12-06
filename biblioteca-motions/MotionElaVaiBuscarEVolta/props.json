@@ -1,0 +1,21 @@
+{
+ "durF": 192,
+ "impactFrame": 12,
+ "picoF": 179,
+ "prateleiraF": 26,
+ "staggerF": 4,
+ "varreduraF": 71,
+ "agarraF": 101,
+ "abreF": 132,
+ "fichaAlvo": 3,
+ "zonaX": 1516,
+ "zonaY": 22,
+ "zonaW": 358,
+ "zonaH": 428,
+ "scrimOp": 0.88,
+ "fadeOutF": 8,
+ "rotulo": "RAG",
+ "rotuloPx": 40,
+ "rotuloFimF": 71,
+ "transparent": true
+}

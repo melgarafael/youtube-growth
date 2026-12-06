@@ -1,0 +1,72 @@
+{
+ "durF": 168,
+ "impactFrame": 12,
+ "transparent": false,
+ "fadeOutF": 0,
+ "fundo": "#0B0D12",
+ "corComum": "#FFC24B",
+ "corPessoal": "#4DD0E1",
+ "ambienteOp": 1,
+ "aneisTronco": 3,
+ "aneisCorpo": 3,
+ "grossuraTronco": 1.12,
+ "grossuraDegrau": 0.05,
+ "corpoEsqX": 360,
+ "corpoDirX": 1560,
+ "corpoW": 190,
+ "corpoH": 420,
+ "fioArco": -14,
+ "idaIni": [
+  2,
+  70,
+  96
+ ],
+ "idaFim": [
+  12,
+  80,
+  110
+ ],
+ "voltaEsqIni": [
+  30,
+  84
+ ],
+ "voltaEsqFim": [
+  41,
+  94
+ ],
+ "voltaDirIni": [
+  45,
+  88
+ ],
+ "voltaDirFim": [
+  56,
+  98
+ ],
+ "ramoAnel": 3,
+ "ramoF0": 136,
+ "ramoStagger": 4,
+ "ramoDurF": 12,
+ "ramoAlvoX": [
+  -394,
+  457,
+  -418,
+  338
+ ],
+ "ramoAlvoY": [
+  -527,
+  -405,
+  -353,
+  -469
+ ],
+ "ramoArco": 88,
+ "respiraF": 152,
+ "respiraAmp": 0.02,
+ "shakePx": 5,
+ "flashOp": 0.55,
+ "ricoCount": 12,
+ "ricoSpread": 150,
+ "anelSwTronco": 5.6,
+ "anelSwCorpo": 4.2,
+ "vooArco": -300,
+ "fioOp": 0.42
+}
